@@ -1,0 +1,12 @@
+# Dependencies: created by npm install, never push
+node_modules
+
+# Build output: created by npm run build, never push
+dist
+
+# TypeScript build cache: created by tsc, never push
+*.tsbuildinfo
+
+# Local environment and editor files
+*.local
+.DS_Store
