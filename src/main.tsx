@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
-// @ts-expect-error CSS is loaded by the bundler.
+// @ts-ignore CSS side-effect imports are resolved by the bundler.
 import "./index.css";
 
 createRoot(document.getElementById("root")!).render(
