@@ -46,7 +46,7 @@ export default function SignupCTA() {
     try {
       await subscribe(trimmed);
       setStatus("success");
-      setMessage("Lovely, you're on the list. Check your inbox for a welcome note.");
+      setMessage("Lovely, you're on the list. Thanks for joining!");
       setEmail("");
     } catch {
       setStatus("error");
