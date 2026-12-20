@@ -1,43 +1,31 @@
-/* ===== Nimbus: Aesthetic Soft theme =====
-   Replace the whole contents of src/index.css with this file.
-   It includes the navbar and hero styles, so you do NOT need hero-styles.css
-   or navbar-styles.css any more. Delete those if you still have them.
-   Colours are flat: no gradients, no glow, no heavy shadows. */
+/* ===== Nimbus: Aesthetic Soft theme (final) =====
+   One complete stylesheet. Do not paste other CSS files into it. */
 
-/* Fonts:
-   Playfair Display (italic serif headings), Nunito (soft rounded body), Caveat (handwritten notes). */
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Nunito:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap");
 
 /* ---------- Design tokens ---------- */
 :root {
-  /* Background */
   --cream: #fff8f0;
-  --cream-deep: #fbefe3; /* flat alternate background for sections */
-  --card: #fffcf8; /* card surface, very close to cream */
-  --line: #ecdfd3; /* thin rounded dividers */
+  --cream-deep: #fbefe3;
+  --card: #fffcf8;
+  --line: #ecdfd3;
 
-  /* Blush (main and light) */
   --blush: #f4c2c2;
-  --blush-deep: #eeaaaa; /* hover state for blush buttons */
+  --blush-deep: #f7caca; /* hover state, lighter so plum text keeps 4.5:1 contrast */
   --blush-light: #f9dedb;
 
-  /* Sage (main and light) */
   --sage: #b2c9ab;
   --sage-light: #dce8d6;
 
-  /* Lavender: small accents only */
   --lavender: #d9cceb;
 
-  /* Text */
-  --plum: #5e4651; /* headings and labels, contrast about 5.4:1 on blush */
-  --body-text: #7a6670; /* body copy, contrast about 5:1 on cream */
+  --plum: #5e4651; /* headings and labels */
+  --body-text: #7a6670; /* body copy */
 
-  /* Shape */
   --radius-card: 28px;
   --radius-sm: 16px;
   --container: 1160px;
 
-  /* Typography */
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Nunito", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-hand: "Caveat", "Comic Sans MS", cursive;
@@ -59,6 +47,7 @@
 html {
   background: var(--cream);
 }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -66,7 +55,6 @@ body {
   overflow-x: hidden; /* stops decorative blobs from creating sideways scroll */
 }
 
-/* Headings: italic serif, large and airy. */
 h1,
 h2,
 h3 {
@@ -94,7 +82,6 @@ ol {
   list-style: none;
 }
 
-/* Keyboard focus: a soft rounded ring in plum. */
 :focus-visible {
   outline: 2px solid var(--plum);
   outline-offset: 4px;
@@ -139,10 +126,9 @@ ol {
 .section {
   position: relative;
   padding: 7rem 0;
-  overflow: hidden; /* keeps decorative blobs inside the section */
+  overflow: hidden;
 }
 
-/* Flat tinted sections for rhythm down the page. No gradients. */
 .section-blush {
   background: var(--blush-light);
 }
@@ -153,7 +139,6 @@ ol {
   background: var(--cream-deep);
 }
 
-/* Small rounded label above a heading, like a soft tag. */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -172,7 +157,6 @@ ol {
   font-size: clamp(2.2rem, 4.4vw, 3.4rem);
   max-width: 18ch;
 }
-/* An italic word inside a heading gets a soft blush highlight. */
 .section-title em,
 .word-accent {
   font-style: italic;
@@ -182,7 +166,7 @@ ol {
 }
 
 .section-sub {
-  color: var(--body-text);
+  color: var(--plum);
   font-size: 1.1rem;
   max-width: 560px;
   margin-top: 1rem;
@@ -192,7 +176,7 @@ ol {
   color: var(--body-text);
 }
 
-/* Soft card with rounded corners and a thin line. No heavy shadow. */
+/* ---------- Cards and tags ---------- */
 .card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -200,7 +184,6 @@ ol {
   padding: 1.75rem;
 }
 
-/* Small rounded tags. */
 .pill {
   display: inline-block;
   padding: 0.4rem 0.9rem;
@@ -219,7 +202,7 @@ ol {
   background: var(--lavender);
 }
 
-/* ---------- Buttons: fully rounded ---------- */
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -238,7 +221,6 @@ ol {
   opacity: 0.55;
   cursor: not-allowed;
 }
-/* Primary: blush with a plum label. */
 .btn-primary {
   background: var(--blush);
   color: var(--plum);
@@ -246,7 +228,6 @@ ol {
 .btn-primary:hover {
   background: var(--blush-deep);
 }
-/* Secondary: outlined in sage. */
 .btn-ghost {
   background: transparent;
   border-color: var(--sage);
@@ -263,14 +244,12 @@ ol {
   width: 100%;
 }
 
-/* ---------- Decorative blobs ---------- */
-/* The wrapper handles scroll parallax (set by Blob.tsx). Keep it behind content. */
+/* ---------- Blobs and handwriting ---------- */
 .blob-wrap {
   position: absolute;
   z-index: 0;
   pointer-events: none;
 }
-/* The inner shape morphs slowly between organic outlines. */
 .blob {
   width: 100%;
   height: 100%;
@@ -305,15 +284,6 @@ ol {
   }
 }
 
-/* Hand-drawn doodles (stars, squiggles). Sparingly. Never over text. */
-.doodle {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.8;
-}
-
-/* Handwritten notes, used sparingly. */
 .handwritten {
   font-family: var(--font-hand);
   font-size: 1.4rem;
@@ -352,7 +322,6 @@ ol {
   position: relative;
   transition: color 0.2s ease;
 }
-/* A short blush underline grows under each link on hover. */
 .nav-links a::after {
   content: "";
   position: absolute;
@@ -425,8 +394,6 @@ ol {
   overflow: hidden;
   padding: 6rem 0 7rem;
 }
-
-/* Copy and visual sit above the blobs. */
 .hero-grid {
   position: relative;
   z-index: 1;
@@ -434,11 +401,9 @@ ol {
   gap: 4rem;
   align-items: center;
 }
-
 .hero-pill {
   margin-bottom: 1.75rem;
 }
-
 .hero-title {
   font-size: clamp(3rem, 7vw, 5.4rem);
   line-height: 1.05;
@@ -447,24 +412,20 @@ ol {
 }
 .hero-title .word {
   display: inline-block;
-  margin-right: 0.2em; /* extra space after each word. Increase for wider gaps, decrease for tighter. */
+  margin-right: 0.2em; /* space between words. Increase for wider gaps. */
 }
-
 .hero-sub {
   color: var(--body-text);
   font-size: 1.15rem;
   max-width: 540px;
   margin-top: 1.5rem;
 }
-
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.9rem;
   margin-top: 2.25rem;
 }
-
-/* Handwritten reassurance note, placed under the buttons. */
 .hero-note {
   margin-top: 1.25rem;
   display: flex;
@@ -472,7 +433,6 @@ ol {
   gap: 0.5rem;
   color: var(--plum);
 }
-
 .hero-meta {
   margin-top: 0.75rem;
   font-size: 0.92rem;
@@ -481,29 +441,24 @@ ol {
 .hero-meta span {
   margin: 0 0.35rem;
 }
-
 .hero-visual {
   position: relative;
   max-width: 460px;
   width: 100%;
   justify-self: center;
 }
-
-/* Rounded stats card with a soft line, no shadow. */
 .hero-card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   padding: 1.75rem;
 }
-
 .hero-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1.1rem;
 }
-
 .live {
   display: inline-flex;
   align-items: center;
@@ -518,12 +473,10 @@ ol {
   background: var(--sage);
   display: inline-block;
 }
-
 .hero-card-period {
   font-size: 0.88rem;
   color: var(--body-text);
 }
-
 .hero-stat {
   padding: 1rem 0;
   border-top: 1px solid var(--line);
@@ -548,8 +501,6 @@ ol {
   color: var(--plum);
   margin-top: 0.1rem;
 }
-
-/* Rounded progress bar: sage fill on a light sage track. */
 .bar-track {
   height: 10px;
   background: var(--sage-light);
@@ -562,8 +513,6 @@ ol {
   border-radius: 999px;
   background: var(--sage);
 }
-
-/* Small pill that overlaps the card's top-right corner. */
 .hero-badge {
   position: absolute;
   top: -20px;
@@ -586,8 +535,6 @@ ol {
   border-radius: 999px;
   padding: 0.3rem 0.75rem;
 }
-
-/* Blob positions. Sizes and offsets are tuned so blobs sit behind the layout, not over text. */
 .blob-hero-a {
   width: 520px;
   height: 480px;
@@ -607,19 +554,11 @@ ol {
   right: 8%;
 }
 
-.doodle-star {
-  top: 8px;
-  left: -10px;
-  width: 44px;
-  height: 44px;
-}
-
 @media (min-width: 1024px) {
   .hero-grid {
     grid-template-columns: 1.1fr 0.9fr;
   }
 }
-
 @media (max-width: 767px) {
   .hero {
     padding: 3.5rem 0 4.5rem;
@@ -639,23 +578,89 @@ ol {
   }
 }
 
-/* ---------- Reduced motion ---------- */
-/* Stops the blob morph and drift for users who ask their device to reduce motion.
-   Framer Motion animations are also switched off in the components. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* ---------- Logo strip ---------- */
+.logo-strip {
+  padding: 3.5rem 0 1rem;
 }
-/* ===== Step 6: How it works styles =====
-   Do NOT replace index.css. Copy everything in this file
-   and paste it at the very bottom of src/index.css. */
+.logo-caption {
+  text-align: center;
+  color: var(--body-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.logo-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+.logo-chip {
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--plum);
+}
 
-/* Blobs sit at the corners, far from the text. */
+/* ---------- Features ---------- */
+.features-blob-a {
+  width: 420px;
+  height: 380px;
+  top: -140px;
+  right: -150px;
+}
+.features-blob-b {
+  width: 300px;
+  height: 260px;
+  bottom: -110px;
+  left: -120px;
+}
+.features-inner {
+  position: relative;
+  z-index: 1;
+}
+.feature-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.feature-card {
+  height: 100%;
+  padding: 2.25rem;
+}
+.feature-card h3 {
+  font-size: 1.7rem;
+  margin-top: 0.25rem;
+}
+.feature-card p {
+  color: var(--body-text);
+}
+.feature-icon {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 42% 58% 60% 40% / 45% 45% 55% 55%;
+  font-family: var(--font-hand);
+  font-size: 1.7rem;
+  color: var(--plum);
+  margin-bottom: 1.25rem;
+}
+.feature-icon-blush {
+  background: var(--blush);
+}
+.feature-icon-sage {
+  background: var(--sage);
+}
+.feature-icon-lavender {
+  background: var(--lavender);
+}
+
+/* ---------- How it works ---------- */
 .how-blob-a {
   width: 380px;
   height: 340px;
@@ -668,39 +673,16 @@ ol {
   bottom: -100px;
   right: -110px;
 }
-
-/* Keeps the content above the blobs. */
 .how-inner {
   position: relative;
   z-index: 1;
 }
-
-/* Steps: three columns on desktop, stacked on phones. */
 .steps {
   position: relative;
   display: grid;
   gap: 1.5rem;
   margin-top: 3.5rem;
 }
-
-/* Dotted connector line running behind the three step circles (desktop only). */
-@media (min-width: 900px) {
-  .steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .steps::before {
-    content: "";
-    position: absolute;
-    top: 58px; /* lines up with the middle of the step circles */
-    left: 16.5%;
-    right: 16.5%;
-    border-top: 2px dotted var(--plum);
-    opacity: 0.35;
-    z-index: 0;
-  }
-}
-
-/* Each step is a soft card. Text is centred on desktop for a balanced look. */
 .step {
   position: relative;
   z-index: 1;
@@ -714,8 +696,6 @@ ol {
 .step p {
   color: var(--body-text);
 }
-
-/* Blob-shaped number circle. Colour cycles blush, sage, lavender. */
 .step-node {
   width: 84px;
   height: 84px;
@@ -738,11 +718,24 @@ ol {
 .step-node-lavender {
   background: var(--lavender);
 }
-/* ===== Step 7: Pricing styles =====
-   Do NOT replace index.css. Copy everything in this file
-   and paste it at the very bottom of src/index.css. */
 
-/* Blobs sit at the edges, away from the plan cards. */
+@media (min-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 58px;
+    left: 16.5%;
+    right: 16.5%;
+    border-top: 2px dotted var(--plum);
+    opacity: 0.35;
+    z-index: 0;
+  }
+}
+
+/* ---------- Pricing ---------- */
 .pricing-blob-a {
   width: 400px;
   height: 360px;
@@ -755,14 +748,10 @@ ol {
   bottom: -100px;
   left: -110px;
 }
-
-/* Keeps the content above the blobs. */
 .pricing-inner {
   position: relative;
   z-index: 1;
 }
-
-/* ---------- Billing switch ---------- */
 .billing {
   display: flex;
   flex-wrap: wrap;
@@ -785,8 +774,6 @@ ol {
   padding: 0.2rem 0.6rem;
   vertical-align: middle;
 }
-
-/* Pill-shaped switch outlined in sage. It fills with sage when on. */
 .billing-switch {
   width: 58px;
   height: 34px;
@@ -801,7 +788,6 @@ ol {
 .billing-switch.on {
   background: var(--sage);
 }
-/* The round knob. It slides 24px to the right when the switch is on. */
 .billing-knob {
   display: block;
   width: 24px;
@@ -809,15 +795,12 @@ ol {
   border-radius: 50%;
   background: var(--plum);
 }
-
-/* ---------- Plan cards ---------- */
 .pricing-grid {
   display: grid;
   gap: 1.5rem;
   margin-top: 3.5rem;
   align-items: stretch;
 }
-
 .plan {
   position: relative;
   display: flex;
@@ -825,13 +808,9 @@ ol {
   height: 100%;
   padding: 2.5rem 2rem;
 }
-
-/* The middle plan gets a blush border to stand out. */
 .plan-featured {
   border: 2px solid var(--blush);
 }
-
-/* "Most popular" tag sits on the top edge of the card. */
 .plan-badge {
   position: absolute;
   top: -14px;
@@ -839,7 +818,6 @@ ol {
   transform: translateX(-50%);
   white-space: nowrap;
 }
-
 .plan h3 {
   font-size: 2rem;
 }
@@ -848,8 +826,6 @@ ol {
   font-size: 0.95rem;
   margin-top: 0.25rem;
 }
-
-/* Price row. min-height stops the card from jumping when the text changes. */
 .plan-price {
   display: flex;
   align-items: baseline;
@@ -869,8 +845,6 @@ ol {
   color: var(--body-text);
   font-size: 0.9rem;
 }
-
-/* Feature list with a small sage dot instead of a tick mark. */
 .plan-list {
   display: grid;
   gap: 0.75rem;
@@ -893,33 +867,6 @@ ol {
   background: var(--sage);
 }
 
-/* Tablet: two columns. */
-@media (min-width: 768px) {
-  .pricing-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Desktop: three columns. */
-@media (min-width: 1024px) {
-  .pricing-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-/* Phones: smaller blobs so they don't crowd the cards. */
-@media (max-width: 767px) {
-  .pricing-blob-a {
-    width: 260px;
-    height: 240px;
-    top: -110px;
-    right: -120px;
-  }
-}
-/* ===== Step 8: Testimonials and FAQ styles =====
-   Do NOT replace index.css. Copy everything in this file
-   and paste it at the very bottom of src/index.css. */
-
 /* ---------- Testimonials ---------- */
 .testimonials-blob-a {
   width: 380px;
@@ -933,18 +880,15 @@ ol {
   bottom: -110px;
   right: -120px;
 }
-
 .testimonials-inner {
   position: relative;
   z-index: 1;
 }
-
 .testimonial-grid {
   display: grid;
   gap: 1.5rem;
   margin-top: 3.5rem;
 }
-
 .testimonial {
   margin: 0;
   display: flex;
@@ -953,8 +897,6 @@ ol {
   height: 100%;
   padding: 2.25rem;
 }
-
-/* The quote is set in italic serif, like a magazine pull-quote. */
 .testimonial blockquote {
   margin: 0;
   font-family: var(--font-display);
@@ -964,14 +906,11 @@ ol {
   color: var(--plum);
   flex: 1;
 }
-
 .testimonial figcaption {
   display: flex;
   align-items: center;
   gap: 0.9rem;
 }
-
-/* Soft blob-shaped avatar holding the person's initials. */
 .testimonial-avatar {
   width: 52px;
   height: 52px;
@@ -992,7 +931,6 @@ ol {
 .avatar-lavender {
   background: var(--lavender);
 }
-
 .testimonial-name {
   display: block;
   color: var(--plum);
@@ -1002,19 +940,6 @@ ol {
   display: block;
   font-size: 0.9rem;
   color: var(--body-text);
-}
-
-/* Tablet: two columns. */
-@media (min-width: 768px) {
-  .testimonial-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-/* Desktop: three columns. */
-@media (min-width: 1024px) {
-  .testimonial-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 /* ---------- FAQ ---------- */
@@ -1030,19 +955,15 @@ ol {
   bottom: -100px;
   left: -110px;
 }
-
 .faq-inner {
   position: relative;
   z-index: 1;
 }
-
 .faq-list {
   display: grid;
   gap: 1rem;
   margin-top: 3rem;
 }
-
-/* Each question is a soft rounded row. */
 .faq-item {
   background: var(--card);
   border: 1px solid var(--line);
@@ -1058,7 +979,6 @@ ol {
   letter-spacing: 0;
   line-height: 1.4;
 }
-
 .faq-question {
   width: 100%;
   display: flex;
@@ -1075,8 +995,6 @@ ol {
   text-align: left;
   cursor: pointer;
 }
-
-/* Round "+" badge. It turns into an "x" and turns blush when open. */
 .chevron {
   width: 34px;
   height: 34px;
@@ -1094,7 +1012,6 @@ ol {
   transform: rotate(45deg);
   background: var(--blush);
 }
-
 .faq-panel {
   overflow: hidden;
 }
@@ -1102,15 +1019,11 @@ ol {
   padding: 0 1.6rem 1.5rem;
   color: var(--body-text);
 }
-/* ===== Step 9: Signup panel styles =====
-   Do NOT replace index.css. Copy everything in this file
-   and paste it at the very bottom of src/index.css. */
 
-/* Section with room above and below the panel. */
+/* ---------- Signup panel ---------- */
 .signup-section {
   padding: 4rem 0 7rem;
 }
-
 .signup-blob-a {
   width: 360px;
   height: 320px;
@@ -1123,20 +1036,16 @@ ol {
   bottom: -90px;
   right: -110px;
 }
-
 .signup-inner {
   position: relative;
   z-index: 1;
 }
-
-/* The big soft panel. Flat blush background, very rounded corners, no shadow. */
 .signup-panel {
   background: var(--blush-light);
   border-radius: 36px;
   padding: 4rem 1.5rem;
   text-align: center;
 }
-
 .signup-title {
   font-size: clamp(2rem, 4vw, 3rem);
   max-width: 20ch;
@@ -1148,14 +1057,11 @@ ol {
   border-radius: 14px;
   padding: 0 0.15em;
 }
-
 .signup-sub {
-  color: var(--body-text);
+  color: var(--plum);
   font-size: 1.1rem;
   margin-top: 1rem;
 }
-
-/* Input and button sit side by side on tablets and desktops, stacked on phones. */
 .signup-form {
   display: flex;
   flex-direction: column;
@@ -1163,8 +1069,6 @@ ol {
   max-width: 520px;
   margin: 2.25rem auto 0;
 }
-
-/* Pill-shaped input on a soft card background. */
 .signup-form input {
   flex: 1;
   min-width: 0;
@@ -1178,7 +1082,7 @@ ol {
 }
 .signup-form input::placeholder {
   color: var(--body-text);
-  opacity: 0.8;
+  opacity: 1;
 }
 .signup-form input:focus {
   outline: none;
@@ -1187,20 +1091,13 @@ ol {
 .signup-form input:disabled {
   opacity: 0.7;
 }
-/* Invalid state: a soft plum border instead of a harsh red. */
 .signup-form input.input-error {
   border-color: var(--plum);
 }
-
 .signup-button {
   padding: 0.95rem 2rem;
   font-size: 1rem;
 }
-.signup-form .btn:disabled {
-  opacity: 0.6;
-}
-
-/* Feedback message below the form. */
 .form-feedback {
   min-height: 2.5rem;
   margin-top: 1.25rem;
@@ -1223,39 +1120,18 @@ ol {
   background: var(--sage);
 }
 
-/* Tablet and desktop: input and button in one row. */
 @media (min-width: 768px) {
   .signup-form {
     flex-direction: row;
   }
 }
 
-/* Phones: less padding so the panel doesn't feel cramped. */
-@media (max-width: 767px) {
-  .signup-section {
-    padding: 2rem 0 5rem;
-  }
-  .signup-panel {
-    padding: 3rem 1.25rem;
-    border-radius: 28px;
-  }
-  .signup-blob-a {
-    width: 240px;
-    height: 220px;
-    top: -90px;
-    left: -110px;
-  }
-}
-/* ===== Step 10: Footer styles =====
-   Do NOT replace index.css. Copy everything in this file
-   and paste it at the very bottom of src/index.css. */
-
+/* ---------- Footer ---------- */
 .footer {
   border-top: 1px solid var(--line);
   padding: 3.5rem 0 2rem;
   background: var(--cream);
 }
-
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -1263,7 +1139,6 @@ ol {
   align-items: center;
   gap: 2rem;
 }
-
 .footer-brand {
   display: block;
   font-family: var(--font-display);
@@ -1272,19 +1147,14 @@ ol {
   color: var(--plum);
   line-height: 1.2;
 }
-
 .footer-tagline {
   color: var(--body-text);
   margin-top: 0.25rem;
 }
-
-/* Small handwritten sign-off under the tagline. */
 .footer-note {
   display: block;
   margin-top: 0.5rem;
 }
-
-/* Links sit in a soft wrapping row. */
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
@@ -1304,7 +1174,6 @@ ol {
   background: var(--sage-light);
   color: var(--plum);
 }
-
 .footer-copy {
   margin-top: 2.5rem;
   padding-top: 1.5rem;
@@ -1314,31 +1183,69 @@ ol {
   text-align: center;
 }
 
-/* Phones: stack the brand and links, and centre everything. */
 @media (max-width: 767px) {
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
   }
+  .section {
+    padding: 5rem 0;
+  }
+  .signup-section {
+    padding: 2rem 0 5rem;
+  }
+  .signup-panel {
+    padding: 3rem 1.25rem;
+    border-radius: 28px;
+  }
+  .signup-blob-a {
+    width: 240px;
+    height: 220px;
+    top: -90px;
+    left: -110px;
+  }
 }
-/* ===== Step 11: Accessibility fixes =====
-   Do NOT replace index.css. Copy everything in this file
-   and paste it at the very bottom of src/index.css.
-   These rules override earlier ones with the same selector. */
 
-/* Lighter hover for the blush button, so the plum label keeps at least 4.5:1 contrast. */
-:root {
-  --blush-deep: #f7caca;
+@media (min-width: 768px) {
+  .feature-grid,
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* Body text on blush and sage backgrounds was about 4.2:1. Plum is darker and passes. */
-.section-sub,
-.signup-sub {
-  color: var(--plum);
+@media (min-width: 1024px) {
+  .feature-grid,
+  .testimonial-grid,
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-/* Placeholder text at full opacity so it meets the contrast minimum. */
-.signup-form input::placeholder {
-  color: var(--body-text);
-  opacity: 1;
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Hand-drawn doodles: small, decorative, never over text. */
+.doodle {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* The star beside the hero card. */
+.doodle-star {
+  top: 8px;
+  left: -10px;
+  width: 44px;
+  height: 44px;
 }

@@ -1,5 +1,4 @@
-// Step 10: Full page with navbar, all sections and the footer.
-// Replace the whole contents of src/App.tsx with this file.
+// Full Nimbus landing page: navbar, all sections in order, and the footer.
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
