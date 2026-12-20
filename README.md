@@ -3,7 +3,7 @@
 A responsive, accessible landing page for a fictional SaaS product, "Nimbus." Built with React, TypeScript, Vite and Framer Motion as Task 1 of the Arrowstack Frontend Development Internship (Batch 2026).
 
 **Live demo:** [Nimbus on Vercel](https://nimbus-landing-w7rv.vercel.app)
-**Demo video:** _add a 15 to 30 second screen recording here_
+
 
 ## Design
 
