@@ -1,5 +1,6 @@
 // Full Nimbus landing page: navbar, all sections in order, and the footer.
 
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import LogoStrip from "./components/LogoStrip";
@@ -29,6 +30,7 @@ export default function App() {
         <SignupCTA />
       </main>
       <Footer />
+      <Analytics />
     </>
   );
 }
